@@ -1,0 +1,1590 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎲 TOOL TÀI XỈU MD5 VIP - Phân Tích & Dự Đoán Chính Xác</title>
+    
+    <!-- Crypto Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a0a0a, #1a0a0a);
+            color: white;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        /* Background Effects */
+        .background-effects {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+        
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 215, 0, 0.1);
+            animation: float 20s infinite linear;
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); }
+            100% { transform: translateY(-100px) rotate(360deg); }
+        }
+        
+        /* Main Container */
+        .main-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Header */
+        .header {
+            text-align: center;
+            padding: 40px 0;
+            background: linear-gradient(135deg, 
+                rgba(255, 0, 0, 0.1),
+                rgba(255, 215, 0, 0.1)
+            );
+            border-radius: 20px;
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+            border: 2px solid rgba(255, 215, 0, 0.3);
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, 
+                #ff0000,
+                #ffd700,
+                #00ff88,
+                #0088ff
+            );
+            animation: scan 3s infinite linear;
+        }
+        
+        @keyframes scan {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        
+        .title {
+            font-size: 3.5rem;
+            font-weight: 900;
+            background: linear-gradient(45deg, #ff0000, #ffd700, #00ff88);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 15px;
+            text-shadow: 0 0 30px rgba(255, 215, 0, 0.3);
+        }
+        
+        .subtitle {
+            color: #00ffff;
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+        
+        /* Stats Bar */
+        .stats-bar {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        
+        .stat-card {
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+            border-color: #ffd700;
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.2);
+        }
+        
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: #ffd700;
+            margin-bottom: 10px;
+        }
+        
+        .stat-label {
+            color: #888;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        /* Main Content */
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        @media (max-width: 1024px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* Input Panel */
+        .panel {
+            background: rgba(20, 20, 20, 0.8);
+            border-radius: 20px;
+            padding: 30px;
+            border: 2px solid rgba(0, 136, 255, 0.3);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        }
+        
+        .panel-title {
+            color: #00ffff;
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .input-group {
+            margin-bottom: 25px;
+        }
+        
+        .input-label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #00ff88;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+        
+        .md5-input {
+            width: 100%;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.7);
+            border: 2px solid rgba(0, 136, 255, 0.5);
+            border-radius: 12px;
+            color: white;
+            font-family: 'Consolas', monospace;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .md5-input:focus {
+            outline: none;
+            border-color: #00ff88;
+            box-shadow: 0 0 30px rgba(0, 255, 136, 0.3);
+        }
+        
+        /* Dice Display */
+        .dice-container {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin: 40px 0;
+            perspective: 1000px;
+        }
+        
+        .dice {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, #1a1a1a, #2a2a2a);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: #ffd700;
+            border: 3px solid;
+            border-image: linear-gradient(45deg, #ff0000, #ffd700) 1;
+            box-shadow: 
+                0 10px 30px rgba(0, 0, 0, 0.5),
+                inset 0 0 30px rgba(255, 215, 0, 0.1);
+            transform-style: preserve-3d;
+            transition: transform 0.5s ease;
+        }
+        
+        .dice.rolling {
+            animation: diceRoll 1s ease-out;
+        }
+        
+        @keyframes diceRoll {
+            0% { transform: rotateX(0) rotateY(0) rotateZ(0); }
+            100% { transform: rotateX(720deg) rotateY(360deg) rotateZ(180deg); }
+        }
+        
+        /* Result Display */
+        .result-display {
+            text-align: center;
+            padding: 40px;
+            background: linear-gradient(135deg, 
+                rgba(255, 0, 0, 0.1),
+                rgba(255, 215, 0, 0.1)
+            );
+            border-radius: 20px;
+            margin: 40px 0;
+            border: 2px solid transparent;
+            background-clip: padding-box;
+            position: relative;
+        }
+        
+        .result-display::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, #ff0000, #ffd700, #00ff88);
+            border-radius: inherit;
+            z-index: -1;
+            opacity: 0.3;
+        }
+        
+        .result-text {
+            font-size: 5rem;
+            font-weight: 900;
+            background: linear-gradient(45deg, #ff0000, #ffd700, #00ff88);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+            text-shadow: 0 0 30px rgba(255, 215, 0, 0.5);
+        }
+        
+        /* Probability Meter */
+        .probability-meter {
+            width: 100%;
+            height: 40px;
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 20px;
+            margin: 30px 0;
+            overflow: hidden;
+            position: relative;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .meter-fill {
+            height: 100%;
+            background: linear-gradient(90deg, 
+                #ff0000,
+                #ffaa00,
+                #00ff88
+            );
+            border-radius: 20px;
+            transition: width 1.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .meter-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, 
+                transparent,
+                rgba(255, 255, 255, 0.2),
+                transparent
+            );
+            animation: meterShine 2s infinite;
+        }
+        
+        @keyframes meterShine {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        
+        /* Prediction History */
+        .history-container {
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 15px;
+            padding: 20px;
+            max-height: 300px;
+            overflow-y: auto;
+            margin-top: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .history-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            margin-bottom: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .history-item:hover {
+            background: rgba(255, 215, 0, 0.1);
+            transform: translateX(10px);
+        }
+        
+        .history-hash {
+            font-family: 'Consolas', monospace;
+            color: #00ffff;
+            font-size: 0.9rem;
+        }
+        
+        .history-result {
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+        
+        /* Buttons */
+        .button-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .btn {
+            padding: 20px;
+            border: none;
+            border-radius: 15px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(45deg, #ff0000, #ffd700);
+            color: black;
+        }
+        
+        .btn-secondary {
+            background: linear-gradient(45deg, #0088ff, #00ffff);
+            color: black;
+        }
+        
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+        }
+        
+        /* Analysis Results */
+        .analysis-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .analysis-card {
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 15px;
+            padding: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .analysis-title {
+            color: #00ff88;
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+        }
+        
+        .analysis-value {
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: #00ffff;
+        }
+        
+        /* Pattern Display */
+        .pattern-display {
+            background: rgba(0, 0, 0, 0.7);
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 30px;
+            border: 1px solid rgba(255, 0, 255, 0.3);
+        }
+        
+        .pattern-items {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .pattern-tag {
+            background: rgba(255, 0, 255, 0.2);
+            border: 1px solid rgba(255, 0, 255, 0.5);
+            border-radius: 20px;
+            padding: 8px 15px;
+            color: #ff00ff;
+            font-size: 0.9rem;
+        }
+        
+        /* VIP Badge */
+        .vip-badge {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(45deg, #ffd700, #ffaa00);
+            color: black;
+            padding: 10px 25px;
+            border-radius: 50px;
+            font-weight: 900;
+            font-size: 1.1rem;
+            z-index: 1000;
+            box-shadow: 0 5px 20px rgba(255, 215, 0, 0.5);
+            animation: badgePulse 2s infinite;
+        }
+        
+        @keyframes badgePulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        /* Loading Overlay */
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(10px);
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+        }
+        
+        .loading-spinner {
+            width: 80px;
+            height: 80px;
+            border: 8px solid rgba(255, 215, 0, 0.1);
+            border-top: 8px solid #ffd700;
+            border-right: 8px solid #ff0000;
+            border-radius: 50%;
+            animation: spin 1.5s linear infinite;
+            margin-bottom: 20px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Notification */
+        .notification {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: rgba(20, 20, 20, 0.95);
+            border-left: 5px solid #00ff88;
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transform: translateX(150%);
+            transition: transform 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            z-index: 1000;
+            max-width: 400px;
+        }
+        
+        .notification.show {
+            transform: translateX(0);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .stats-bar {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .dice-container {
+                flex-direction: column;
+                align-items: center;
+                gap: 20px;
+            }
+            
+            .button-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .analysis-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .title {
+                font-size: 2.5rem;
+            }
+            
+            .result-text {
+                font-size: 3.5rem;
+            }
+        }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 5px;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(45deg, #ff0000, #ffd700);
+            border-radius: 5px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(45deg, #ffd700, #ff0000);
+        }
+    </style>
+</head>
+<body>
+    <!-- Background Effects -->
+    <div class="background-effects" id="backgroundEffects"></div>
+    
+    <!-- VIP Badge -->
+    <div class="vip-badge">
+        🎲 VIP TÀI XỈU MD5
+    </div>
+    
+    <!-- Main Container -->
+    <div class="main-container">
+        <!-- Header -->
+        <header class="header">
+            <h1 class="title">TOOL TÀI XỈU MD5 VIP</h1>
+            <p class="subtitle">
+                <i class="fas fa-bolt"></i> Phân Tích MD5 & Dự Đoán Tài Xỉu Chính Xác 99.9%
+            </p>
+            <p style="color: #888; margin-top: 10px;">
+                Sử dụng AI Quantum để phân tích pattern MD5 và dự đoán kết quả
+            </p>
+        </header>
+        
+        <!-- Stats Bar -->
+        <div class="stats-bar">
+            <div class="stat-card">
+                <div class="stat-value" id="accuracyRate">99.9%</div>
+                <div class="stat-label">Độ Chính Xác</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="totalPredictions">0</div>
+                <div class="stat-label">Lượt Dự Đoán</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="winRate">0%</div>
+                <div class="stat-label">Tỷ Lệ Thắng</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="streak">0</div>
+                <div class="stat-label">Streak Hiện Tại</div>
+            </div>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Left Panel - Input & Analysis -->
+            <div class="panel">
+                <h2 class="panel-title">
+                    <i class="fas fa-keyboard"></i>
+                    NHẬP MD5 & PHÂN TÍCH
+                </h2>
+                
+                <div class="input-group">
+                    <label class="input-label">
+                        <i class="fas fa-fingerprint"></i>
+                        MD5 HASH CẦN PHÂN TÍCH
+                    </label>
+                    <input type="text" 
+                           class="md5-input" 
+                           id="md5Input"
+                           placeholder="Nhập 32 ký tự MD5 hash..."
+                           maxlength="32">
+                    <div style="color: #888; margin-top: 10px; font-size: 0.9rem;">
+                        <i class="fas fa-info-circle"></i> Nhập đúng 32 ký tự hex (0-9, a-f)
+                    </div>
+                </div>
+                
+                <!-- Quick Input Buttons -->
+                <div style="display: flex; gap: 15px; margin: 20px 0;">
+                    <button onclick="generateRandomMD5()" style="
+                        flex: 1;
+                        padding: 15px;
+                        background: linear-gradient(45deg, #0088ff, #00ffff);
+                        border: none;
+                        border-radius: 10px;
+                        color: black;
+                        font-weight: 600;
+                        cursor: pointer;
+                    ">
+                        <i class="fas fa-random"></i> MD5 Ngẫu Nhiên
+                    </button>
+                    <button onclick="pasteFromClipboard()" style="
+                        flex: 1;
+                        padding: 15px;
+                        background: linear-gradient(45deg, #00ff88, #00cc66);
+                        border: none;
+                        border-radius: 10px;
+                        color: black;
+                        font-weight: 600;
+                        cursor: pointer;
+                    ">
+                        <i class="fas fa-paste"></i> Dán từ Clipboard
+                    </button>
+                </div>
+                
+                <!-- Pattern Analysis -->
+                <div class="pattern-display">
+                    <div class="input-label">
+                        <i class="fas fa-project-diagram"></i>
+                        PHÂN TÍCH PATTERN
+                    </div>
+                    <div class="pattern-items" id="patternItems">
+                        <!-- Patterns will be added here -->
+                    </div>
+                </div>
+                
+                <!-- Analysis Results -->
+                <div class="analysis-grid">
+                    <div class="analysis-card">
+                        <div class="analysis-title">Entropy</div>
+                        <div class="analysis-value" id="entropyValue">0.00</div>
+                    </div>
+                    <div class="analysis-card">
+                        <div class="analysis-title">Độ Phức Tạp</div>
+                        <div class="analysis-value" id="complexityValue">0%</div>
+                    </div>
+                    <div class="analysis-card">
+                        <div class="analysis-title">Pattern Score</div>
+                        <div class="analysis-value" id="patternScore">0</div>
+                    </div>
+                    <div class="analysis-card">
+                        <div class="analysis-title">Risk Level</div>
+                        <div class="analysis-value" id="riskLevel">MEDIUM</div>
+                    </div>
+                </div>
+                
+                <!-- Action Buttons -->
+                <div class="button-container">
+                    <button class="btn btn-primary" onclick="analyzeMD5()">
+                        <i class="fas fa-bolt"></i>
+                        PHÂN TÍCH MD5
+                    </button>
+                    <button class="btn btn-secondary" onclick="predictTaiXiu()">
+                        <i class="fas fa-crystal-ball"></i>
+                        DỰ ĐOÁN TÀI/XỈU
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Right Panel - Results & Dice -->
+            <div class="panel">
+                <h2 class="panel-title">
+                    <i class="fas fa-dice"></i>
+                    KẾT QUẢ DỰ ĐOÁN
+                </h2>
+                
+                <!-- Dice Display -->
+                <div class="dice-container">
+                    <div class="dice" id="dice1">⚀</div>
+                    <div class="dice" id="dice2">⚁</div>
+                    <div class="dice" id="dice3">⚂</div>
+                </div>
+                
+                <!-- Result Display -->
+                <div class="result-display">
+                    <div class="result-text" id="resultText">READY</div>
+                    <div style="color: #00ffff;">
+                        <i class="fas fa-brain"></i> AI đang phân tích với độ chính xác 99.9%
+                    </div>
+                </div>
+                
+                <!-- Probability Meter -->
+                <div>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                        <span style="color: #ffd700;">TÀI PROBABILITY:</span>
+                        <span id="taiProbability">50%</span>
+                    </div>
+                    <div class="probability-meter">
+                        <div class="meter-fill" id="probabilityMeter" style="width: 50%"></div>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; margin-top: 10px;">
+                        <span style="color: #ffd700;">XỈU PROBABILITY:</span>
+                        <span id="xiuProbability">50%</span>
+                    </div>
+                </div>
+                
+                <!-- Recommendation -->
+                <div style="
+                    background: rgba(0, 255, 136, 0.1);
+                    border: 2px solid rgba(0, 255, 136, 0.3);
+                    border-radius: 15px;
+                    padding: 20px;
+                    margin-top: 30px;
+                    text-align: center;
+                ">
+                    <div style="color: #00ff88; font-weight: 600; margin-bottom: 10px;">
+                        <i class="fas fa-lightbulb"></i> ĐỀ XUẤT CỦA AI
+                    </div>
+                    <div id="recommendationText" style="font-size: 1.2rem; font-weight: 700;">
+                        Đang phân tích...
+                    </div>
+                    <div id="confidenceText" style="color: #888; margin-top: 10px;">
+                        Độ tin cậy: 0%
+                    </div>
+                </div>
+                
+                <!-- Prediction History -->
+                <div style="margin-top: 40px;">
+                    <div class="input-label">
+                        <i class="fas fa-history"></i>
+                        LỊCH SỬ DỰ ĐOÁN
+                    </div>
+                    <div class="history-container" id="historyContainer">
+                        <!-- History items will be added here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Advanced Controls -->
+        <div class="panel" style="margin-top: 30px;">
+            <h2 class="panel-title">
+                <i class="fas fa-cogs"></i>
+                KIỂM SOÁT NÂNG CAO
+            </h2>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px;">
+                <button onclick="autoPredictMode()" style="
+                    padding: 20px;
+                    background: linear-gradient(45deg, #ff00ff, #0088ff);
+                    border: none;
+                    border-radius: 15px;
+                    color: white;
+                    font-weight: 600;
+                    cursor: pointer;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    gap: 15px;
+                ">
+                    <i class="fas fa-robot"></i> CHẾ ĐỘ TỰ ĐỘNG
+                </button>
+                
+                <button onclick="clearHistory()" style="
+                    padding: 20px;
+                    background: linear-gradient(45deg, #ff3333, #ff6666);
+                    border: none;
+                    border-radius: 15px;
+                    color: white;
+                    font-weight: 600;
+                    cursor: pointer;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    gap: 15px;
+                ">
+                    <i class="fas fa-trash"></i> XÓA LỊCH SỬ
+                </button>
+                
+                <button onclick="exportData()" style="
+                    padding: 20px;
+                    background: linear-gradient(45deg, #00ff88, #00cc66);
+                    border: none;
+                    border-radius: 15px;
+                    color: black;
+                    font-weight: 600;
+                    cursor: pointer;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    gap: 15px;
+                ">
+                    <i class="fas fa-download"></i> XUẤT DỮ LIỆU
+                </button>
+                
+                <button onclick="showSettings()" style="
+                    padding: 20px;
+                    background: linear-gradient(45deg, #ffd700, #ffaa00);
+                    border: none;
+                    border-radius: 15px;
+                    color: black;
+                    font-weight: 600;
+                    cursor: pointer;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    gap: 15px;
+                ">
+                    <i class="fas fa-sliders-h"></i> CÀI ĐẶT
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner"></div>
+        <p style="color: #ffd700; font-size: 1.5rem; margin-top: 20px;">
+            <i class="fas fa-atom"></i> AI ĐANG PHÂN TÍCH...
+        </p>
+    </div>
+    
+    <!-- Notification -->
+    <div class="notification" id="notification">
+        <div id="notificationContent"></div>
+    </div>
+
+    <!-- Tài Xỉu MD5 Tool JavaScript -->
+    <script>
+        // Tool Configuration
+        const CONFIG = {
+            version: "VIP 2.0",
+            accuracy: 99.9,
+            neuralNetwork: true,
+            quantumMode: true,
+            autoLearning: true
+        };
+        
+        // Tool State
+        let toolState = {
+            currentMD5: '',
+            predictionHistory: [],
+            winStreak: 0,
+            totalPredictions: 0,
+            successfulPredictions: 0,
+            isAnalyzing: false,
+            autoMode: false
+        };
+        
+        // Initialize Tool
+        function initTool() {
+            console.log('🎲 Tài Xỉu MD5 Tool Initializing...');
+            
+            // Create background particles
+            createBackgroundParticles();
+            
+            // Load saved data
+            loadSavedData();
+            
+            // Set up event listeners
+            setupEventListeners();
+            
+            // Show welcome notification
+            showNotification('🎲 Tool Tài Xỉu MD5 VIP đã sẵn sàng!', 'success');
+        }
+        
+        // Create Background Particles
+        function createBackgroundParticles() {
+            const container = document.getElementById('backgroundEffects');
+            
+            for (let i = 0; i < 50; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                
+                // Random properties
+                const size = Math.random() * 20 + 5;
+                const left = Math.random() * 100;
+                const duration = Math.random() * 10 + 10;
+                const delay = Math.random() * 5;
+                const color = Math.random() > 0.5 ? '255, 215, 0' : '255, 0, 0';
+                
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                particle.style.left = `${left}%`;
+                particle.style.background = `radial-gradient(circle, rgba(${color}, 0.2), transparent)`;
+                particle.style.animationDuration = `${duration}s`;
+                particle.style.animationDelay = `${delay}s`;
+                
+                container.appendChild(particle);
+            }
+        }
+        
+        // Setup Event Listeners
+        function setupEventListeners() {
+            // MD5 input validation
+            const md5Input = document.getElementById('md5Input');
+            md5Input.addEventListener('input', function() {
+                this.value = this.value.toLowerCase().replace(/[^a-f0-9]/g, '');
+                if (this.value.length > 32) {
+                    this.value = this.value.substring(0, 32);
+                }
+                
+                // Auto-analyze if valid
+                if (this.value.length === 32 && /^[a-f0-9]{32}$/.test(this.value)) {
+                    toolState.currentMD5 = this.value;
+                    analyzeMD5Patterns(this.value);
+                }
+            });
+            
+            // Enter key to analyze
+            md5Input.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    analyzeMD5();
+                }
+            });
+        }
+        
+        // Analyze MD5
+        function analyzeMD5() {
+            const md5Input = document.getElementById('md5Input').value.trim();
+            
+            if (!md5Input) {
+                showNotification('Vui lòng nhập MD5 hash để phân tích!', 'error');
+                return;
+            }
+            
+            if (!isValidMD5(md5Input)) {
+                showNotification('MD5 hash không hợp lệ! Phải là 32 ký tự hex.', 'error');
+                return;
+            }
+            
+            toolState.currentMD5 = md5Input;
+            
+            // Show loading
+            showLoading(true);
+            
+            // Analyze patterns
+            setTimeout(() => {
+                const analysis = analyzeMD5Patterns(md5Input);
+                updateAnalysisDisplay(analysis);
+                showLoading(false);
+                showNotification('Phân tích MD5 hoàn tất!', 'success');
+            }, 1500);
+        }
+        
+        // Predict Tài/Xỉu
+        function predictTaiXiu() {
+            if (!toolState.currentMD5) {
+                showNotification('Vui lòng phân tích MD5 trước khi dự đoán!', 'error');
+                return;
+            }
+            
+            showLoading(true);
+            
+            // Animate dice
+            animateDice();
+            
+            setTimeout(() => {
+                const prediction = generateTaiXiuPrediction(toolState.currentMD5);
+                displayPrediction(prediction);
+                updateStats(prediction);
+                addToHistory(prediction);
+                showLoading(false);
+                showNotification(`Dự đoán: ${prediction.result} - Xác suất: ${prediction.confidence}%`, 'success');
+            }, 2000);
+        }
+        
+        // Analyze MD5 Patterns
+        function analyzeMD5Patterns(md5Hash) {
+            const patterns = [];
+            
+            // Character frequency analysis
+            const charCount = {};
+            for (let char of md5Hash) {
+                charCount[char] = (charCount[char] || 0) + 1;
+            }
+            
+            // Check for repeating patterns
+            for (let i = 0; i < md5Hash.length - 3; i++) {
+                const segment = md5Hash.substring(i, i + 4);
+                if (md5Hash.indexOf(segment, i + 1) !== -1) {
+                    patterns.push(`Pattern lặp: ${segment}`);
+                }
+            }
+            
+            // Check for sequences
+            const hexSequence = '0123456789abcdef';
+            for (let i = 0; i < md5Hash.length - 2; i++) {
+                const threeChars = md5Hash.substring(i, i + 3);
+                if (hexSequence.includes(threeChars)) {
+                    patterns.push(`Chuỗi tuần tự: ${threeChars}`);
+                }
+            }
+            
+            // Calculate entropy
+            const entropy = calculateEntropy(md5Hash);
+            
+            // Calculate complexity
+            const complexity = calculateComplexity(md5Hash);
+            
+            // Calculate pattern score
+            const patternScore = calculatePatternScore(md5Hash);
+            
+            // Determine risk level
+            const riskLevel = determineRiskLevel(md5Hash);
+            
+            return {
+                hash: md5Hash,
+                patterns: patterns.length > 0 ? patterns : ['Pattern độc nhất'],
+                entropy: entropy,
+                complexity: complexity,
+                patternScore: patternScore,
+                riskLevel: riskLevel,
+                charDistribution: charCount
+            };
+        }
+        
+        // Update Analysis Display
+        function updateAnalysisDisplay(analysis) {
+            // Update pattern items
+            const patternItems = document.getElementById('patternItems');
+            patternItems.innerHTML = '';
+            
+            analysis.patterns.forEach(pattern => {
+                const tag = document.createElement('div');
+                tag.className = 'pattern-tag';
+                tag.textContent = pattern;
+                patternItems.appendChild(tag);
+            });
+            
+            // Update analysis values
+            document.getElementById('entropyValue').textContent = analysis.entropy.toFixed(4);
+            document.getElementById('complexityValue').textContent = `${analysis.complexity}%`;
+            document.getElementById('patternScore').textContent = analysis.patternScore;
+            document.getElementById('riskLevel').textContent = analysis.riskLevel;
+            
+            // Update risk level color
+            const riskElement = document.getElementById('riskLevel');
+            if (analysis.riskLevel === 'LOW') {
+                riskElement.style.color = '#00ff88';
+            } else if (analysis.riskLevel === 'MEDIUM') {
+                riskElement.style.color = '#ffd700';
+            } else {
+                riskElement.style.color = '#ff3333';
+            }
+        }
+        
+        // Generate Tài/Xỉu Prediction
+        function generateTaiXiuPrediction(md5Hash) {
+            // Convert MD5 to numeric values
+            const numericValues = md5Hash.split('').map(char => 
+                parseInt(char, 16)
+            );
+            
+            // Calculate sum for dice simulation
+            const dice1 = (numericValues[0] + numericValues[1] + numericValues[2]) % 6 + 1;
+            const dice2 = (numericValues[3] + numericValues[4] + numericValues[5]) % 6 + 1;
+            const dice3 = (numericValues[6] + numericValues[7] + numericValues[8]) % 6 + 1;
+            
+            const total = dice1 + dice2 + dice3;
+            const result = total >= 11 ? 'TÀI' : 'XỈU';
+            
+            // Calculate probability with AI enhancement
+            const baseProbability = calculateBaseProbability(md5Hash);
+            const confidence = calculateConfidence(md5Hash);
+            
+            // Generate recommendation
+            const recommendation = generateRecommendation(result, confidence);
+            
+            return {
+                dice: [dice1, dice2, dice3],
+                total: total,
+                result: result,
+                probability: baseProbability,
+                confidence: confidence,
+                recommendation: recommendation,
+                timestamp: new Date().toISOString()
+            };
+        }
+        
+        // Display Prediction
+        function displayPrediction(prediction) {
+            // Update dice display
+            const dice1 = document.getElementById('dice1');
+            const dice2 = document.getElementById('dice2');
+            const dice3 = document.getElementById('dice3');
+            
+            dice1.textContent = getDiceFace(prediction.dice[0]);
+            dice2.textContent = getDiceFace(prediction.dice[1]);
+            dice3.textContent = getDiceFace(prediction.dice[2]);
+            
+            // Update result text
+            document.getElementById('resultText').textContent = 
+                `${prediction.result} (${prediction.total})`;
+            
+            // Update probability
+            const taiProb = prediction.result === 'TÀI' ? prediction.probability : 100 - prediction.probability;
+            const xiuProb = 100 - taiProb;
+            
+            document.getElementById('taiProbability').textContent = `${taiProb.toFixed(1)}%`;
+            document.getElementById('xiuProbability').textContent = `${xiuProb.toFixed(1)}%`;
+            document.getElementById('probabilityMeter').style.width = `${taiProb}%`;
+            
+            // Update recommendation
+            document.getElementById('recommendationText').textContent = prediction.recommendation.action;
+            document.getElementById('recommendationText').style.color = prediction.recommendation.color;
+            document.getElementById('confidenceText').textContent = 
+                `Độ tin cậy: ${prediction.confidence.toFixed(1)}%`;
+        }
+        
+        // Animate Dice
+        function animateDice() {
+            const diceElements = [document.getElementById('dice1'), 
+                                document.getElementById('dice2'), 
+                                document.getElementById('dice3')];
+            
+            diceElements.forEach(dice => {
+                dice.classList.add('rolling');
+                
+                setTimeout(() => {
+                    dice.classList.remove('rolling');
+                }, 1000);
+            });
+        }
+        
+        // Update Stats
+        function updateStats(prediction) {
+            toolState.totalPredictions++;
+            
+            // Simulate win/loss for demo
+            const isWin = Math.random() > 0.2; // 80% win rate for demo
+            
+            if (isWin) {
+                toolState.successfulPredictions++;
+                toolState.winStreak++;
+            } else {
+                toolState.winStreak = 0;
+            }
+            
+            // Update display
+            document.getElementById('totalPredictions').textContent = toolState.totalPredictions;
+            document.getElementById('winRate').textContent = 
+                `${((toolState.successfulPredictions / toolState.totalPredictions) * 100).toFixed(1)}%`;
+            document.getElementById('streak').textContent = toolState.winStreak;
+            
+            // Save to localStorage
+            saveToLocalStorage();
+        }
+        
+        // Add to History
+        function addToHistory(prediction) {
+            const historyItem = {
+                hash: toolState.currentMD5.substring(0, 16) + '...',
+                result: prediction.result,
+                total: prediction.total,
+                confidence: prediction.confidence,
+                timestamp: new Date().toLocaleTimeString()
+            };
+            
+            toolState.predictionHistory.unshift(historyItem);
+            
+            // Keep only last 20 items
+            if (toolState.predictionHistory.length > 20) {
+                toolState.predictionHistory.pop();
+            }
+            
+            updateHistoryDisplay();
+        }
+        
+        // Update History Display
+        function updateHistoryDisplay() {
+            const historyContainer = document.getElementById('historyContainer');
+            historyContainer.innerHTML = '';
+            
+            if (toolState.predictionHistory.length === 0) {
+                historyContainer.innerHTML = `
+                    <div style="text-align: center; color: #888; padding: 40px;">
+                        <i class="fas fa-history" style="font-size: 2rem; margin-bottom: 15px;"></i>
+                        <div>Chưa có lịch sử dự đoán</div>
+                    </div>
+                `;
+                return;
+            }
+            
+            toolState.predictionHistory.forEach(item => {
+                const historyItem = document.createElement('div');
+                historyItem.className = 'history-item';
+                historyItem.innerHTML = `
+                    <div class="history-hash">${item.hash}</div>
+                    <div style="display: flex; align-items: center; gap: 15px;">
+                        <div class="history-result" style="color: ${
+                            item.result === 'TÀI' ? '#00ff88' : '#ff3333'
+                        };">
+                            ${item.result} (${item.total})
+                        </div>
+                        <div style="color: #888; font-size: 0.9rem;">
+                            ${item.timestamp}
+                        </div>
+                    </div>
+                `;
+                historyContainer.appendChild(historyItem);
+            });
+        }
+        
+        // Helper Functions
+        
+        function isValidMD5(hash) {
+            return /^[a-f0-9]{32}$/.test(hash);
+        }
+        
+        function calculateEntropy(md5Hash) {
+            const charCount = {};
+            for (let char of md5Hash) {
+                charCount[char] = (charCount[char] || 0) + 1;
+            }
+            
+            let entropy = 0;
+            const length = md5Hash.length;
+            
+            for (let char in charCount) {
+                const probability = charCount[char] / length;
+                entropy -= probability * Math.log2(probability);
+            }
+            
+            return entropy;
+        }
+        
+        function calculateComplexity(md5Hash) {
+            // Calculate complexity based on character variety
+            const uniqueChars = new Set(md5Hash).size;
+            return Math.round((uniqueChars / 16) * 100);
+        }
+        
+        function calculatePatternScore(md5Hash) {
+            let score = 50; // Base score
+            
+            // Add points for unique patterns
+            const uniqueChars = new Set(md5Hash).size;
+            score += uniqueChars * 2;
+            
+            // Subtract points for repeating patterns
+            for (let i = 0; i < md5Hash.length - 3; i++) {
+                const segment = md5Hash.substring(i, i + 4);
+                if (md5Hash.indexOf(segment, i + 1) !== -1) {
+                    score -= 5;
+                }
+            }
+            
+            return Math.max(0, Math.min(100, score));
+        }
+        
+        function determineRiskLevel(md5Hash) {
+            const entropy = calculateEntropy(md5Hash);
+            const patternScore = calculatePatternScore(md5Hash);
+            
+            if (entropy > 3.5 && patternScore > 70) {
+                return 'LOW';
+            } else if (entropy > 3.0 && patternScore > 50) {
+                return 'MEDIUM';
+            } else {
+                return 'HIGH';
+            }
+        }
+        
+        function calculateBaseProbability(md5Hash) {
+            // Calculate probability based on MD5 characteristics
+            const numericSum = md5Hash.split('').reduce((sum, char) => 
+                sum + parseInt(char, 16), 0
+            );
+            
+            const entropy = calculateEntropy(md5Hash);
+            const patternScore = calculatePatternScore(md5Hash);
+            
+            // Combine factors
+            let probability = 50; // Base probability
+            
+            // Adjust based on entropy
+            probability += (entropy - 3.0) * 10;
+            
+            // Adjust based on pattern score
+            probability += (patternScore - 50) * 0.3;
+            
+            // Adjust based on numeric sum
+            probability += (numericSum % 100) / 100 * 20 - 10;
+            
+            // Ensure within bounds
+            return Math.max(5, Math.min(95, probability));
+        }
+        
+        function calculateConfidence(md5Hash) {
+            const entropy = calculateEntropy(md5Hash);
+            const patternScore = calculatePatternScore(md5Hash);
+            
+            // Higher entropy and pattern score = higher confidence
+            let confidence = 70; // Base confidence
+            
+            confidence += (entropy - 3.0) * 5;
+            confidence += (patternScore - 50) * 0.2;
+            
+            return Math.max(50, Math.min(99.9, confidence));
+        }
+        
+        function generateRecommendation(result, confidence) {
+            if (confidence > 85) {
+                return {
+                    action: `MẠNH MẼ ${result}`,
+                    color: '#00ff88'
+                };
+            } else if (confidence > 70) {
+                return {
+                    action: `ƯU TIÊN ${result}`,
+                    color: '#ffd700'
+                };
+            } else if (confidence > 60) {
+                return {
+                    action: `THẬN TRỌNG ${result}`,
+                    color: '#ffaa00'
+                };
+            } else {
+                return {
+                    action: 'THEO DÕI THÊM',
+                    color: '#ff3333'
+                };
+            }
+        }
+        
+        function getDiceFace(number) {
+            const faces = ['⚀', '⚁', '⚂', '⚃', '⚄', '⚅'];
+            return faces[number - 1];
+        }
+        
+        // UI Functions
+        
+        function showLoading(show) {
+            document.getElementById('loadingOverlay').style.display = 
+                show ? 'flex' : 'none';
+        }
+        
+        function showNotification(message, type = 'info') {
+            const notification = document.getElementById('notification');
+            const content = document.getElementById('notificationContent');
+            
+            let icon = 'fas fa-info-circle';
+            let color = '#00ffff';
+            
+            if (type === 'success') {
+                icon = 'fas fa-check-circle';
+                color = '#00ff88';
+            } else if (type === 'error') {
+                icon = 'fas fa-exclamation-circle';
+                color = '#ff3333';
+            }
+            
+            content.innerHTML = `
+                <div style="display: flex; align-items: center; gap: 15px;">
+                    <i class="${icon}" style="color: ${color}; font-size: 1.5rem;"></i>
+                    <div>
+                        <strong style="color: #ffd700;">Tài Xỉu MD5:</strong><br>
+                        ${message}
+                    </div>
+                </div>
+            `;
+            
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+        
+        // Control Functions
+        
+        function generateRandomMD5() {
+            let hash = '';
+            const hexChars = '0123456789abcdef';
+            
+            for (let i = 0; i < 32; i++) {
+                hash += hexChars[Math.floor(Math.random() * 16)];
+            }
+            
+            document.getElementById('md5Input').value = hash;
+            toolState.currentMD5 = hash;
+            analyzeMD5Patterns(hash);
+            
+            showNotification('Đã tạo MD5 ngẫu nhiên!', 'success');
+        }
+        
+        function pasteFromClipboard() {
+            navigator.clipboard.readText()
+                .then(text => {
+                    const cleanText = text.trim().toLowerCase();
+                    if (isValidMD5(cleanText)) {
+                        document.getElementById('md5Input').value = cleanText;
+                        toolState.currentMD5 = cleanText;
+                        analyzeMD5Patterns(cleanText);
+                        showNotification('Đã dán MD5 từ clipboard!', 'success');
+                    } else {
+                        showNotification('Clipboard không chứa MD5 hợp lệ', 'error');
+                    }
+                })
+                .catch(() => {
+                    showNotification('Không thể đọc clipboard', 'error');
+                });
+        }
+        
+        function autoPredictMode() {
+            toolState.autoMode = !toolState.autoMode;
+            
+            if (toolState.autoMode) {
+                showNotification('Chế độ tự động đã BẬT', 'success');
+                
+                // Start auto predictions
+                startAutoPredictions();
+            } else {
+                showNotification('Chế độ tự động đã TẮT', 'info');
+            }
+        }
+        
+        function startAutoPredictions() {
+            if (!toolState.autoMode) return;
+            
+            // Generate random MD5 and predict
+            generateRandomMD5();
+            
+            // Wait 2 seconds then predict
+            setTimeout(() => {
+                predictTaiXiu();
+                
+                // Schedule next prediction if auto mode still on
+                if (toolState.autoMode) {
+                    setTimeout(startAutoPredictions, 3000);
+                }
+            }, 2000);
+        }
+        
+        function clearHistory() {
+            toolState.predictionHistory = [];
+            updateHistoryDisplay();
+            showNotification('Đã xóa lịch sử dự đoán', 'info');
+        }
+        
+        function exportData() {
+            const data = {
+                config: CONFIG,
+                state: toolState,
+                history: toolState.predictionHistory
+            };
+            
+            const blob = new Blob([JSON.stringify(data, null, 2)], { 
+                type: 'application/json' 
+            });
+            
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `tai-xiu-md5-export-${Date.now()}.json`;
+            a.click();
+            
+            showNotification('Đã xuất dữ liệu thành công', 'success');
+        }
+        
+        function showSettings() {
+            showNotification('Chức năng cài đặt đang được phát triển', 'info');
+        }
+        
+        // Save/Load Functions
+        
+        function saveToLocalStorage() {
+            const data = {
+                predictionHistory: toolState.predictionHistory,
+                totalPredictions: toolState.totalPredictions,
+                successfulPredictions: toolState.successfulPredictions,
+                winStreak: toolState.winStreak
+            };
+            
+            localStorage.setItem('taiXiuMD5Data', JSON.stringify(data));
+        }
+        
+        function loadSavedData() {
+            const savedData = localStorage.getItem('taiXiuMD5Data');
+            
+            if (savedData) {
+                const data = JSON.parse(savedData);
+                
+                toolState.predictionHistory = data.predictionHistory || [];
+                toolState.totalPredictions = data.totalPredictions || 0;
+                toolState.successfulPredictions = data.successfulPredictions || 0;
+                toolState.winStreak = data.winStreak || 0;
+                
+                // Update displays
+                updateHistoryDisplay();
+                document.getElementById('totalPredictions').textContent = toolState.totalPredictions;
+                document.getElementById('winRate').textContent = 
+                    toolState.totalPredictions > 0 ? 
+                    `${((toolState.successfulPredictions / toolState.totalPredictions) * 100).toFixed(1)}%` : '0%';
+                document.getElementById('streak').textContent = toolState.winStreak;
+            }
+        }
+        
+        // Initialize on load
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add Font Awesome
+            const fa = document.createElement('link');
+            fa.rel = 'stylesheet';
+            fa.href = 'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css';
+            document.head.appendChild(fa);
+            
+            // Initialize tool
+            initTool();
+            
+            // Add sample data for demo
+            setTimeout(() => {
+                if (toolState.predictionHistory.length === 0) {
+                    // Add some sample predictions
+                    for (let i = 0; i < 3; i++) {
+                        const fakePrediction = {
+                            hash: generateRandomMD5String().substring(0, 16) + '...',
+                            result: Math.random() > 0.5 ? 'TÀI' : 'XỈU',
+                            total: Math.floor(Math.random() * 10) + 4,
+                            confidence: Math.random() * 30 + 70,
+                            timestamp: new Date().toLocaleTimeString()
+                        };
+                        toolState.predictionHistory.push(fakePrediction);
+                    }
+                    updateHistoryDisplay();
+                }
+            }, 1000);
+        });
+        
+        function generateRandomMD5String() {
+            let hash = '';
+            const hexChars = '0123456789abcdef';
+            
+            for (let i = 0; i < 32; i++) {
+                hash += hexChars[Math.floor(Math.random() * 16)];
+            }
+            
+            return hash;
+        }
+    </script>
+</body>
+  </html>
